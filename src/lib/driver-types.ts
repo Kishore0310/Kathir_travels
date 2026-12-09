@@ -1,0 +1,4 @@
+export type DriverStatus = 'approved' | 'pending' | 'rejected'
+export type Driver = { id:string; name:string; phone:string; driverId:string; photoUrl?:string; verification:DriverStatus; licenceStatus:DriverStatus; vehicle:{category:string;registration:string} }
+export type DriverTrip = { id:string; reference:string; status:'requested'|'assigned'|'in_progress'|'completed'|'rejected'; pickup:string; destination:string; pickupAt:string; passengerCount:number; vehicle:string; estimatedFare:number; passengerName?:string; passengerPhone?:string }
+export type DriverDashboardData = { driver:Driver; online:boolean; trips:{today:DriverTrip[];upcoming:DriverTrip[];completed:DriverTrip[]}; earnings:{today:number;week:number;month:number}; notifications:{id:string;title:string;body:string;time:string;read:boolean}[] }

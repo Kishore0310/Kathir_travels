@@ -1,0 +1,2 @@
+import { InfoPage } from '@/components/info-page'
+export default function Contact(){return <InfoPage eyebrow="Get in touch" title="We’re easy to reach." description="Questions about a journey? We’re happy to help you plan it." sections={[{title:'Call',body:'+91 93448 44496 · Customer support is available every day.'},{title:'Email',body:'hello@kathirtravels.in · We aim to reply to every message as soon as we can.'},{title:'Our home',body:'Kathir Travels, Coimbatore, Tamil Nadu, India. We serve local and outstation journeys across the region.'}]}/>}

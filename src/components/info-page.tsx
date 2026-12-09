@@ -1,0 +1,3 @@
+import Link from 'next/link'
+import { Shell } from '@/components/site'
+export function InfoPage({eyebrow,title,description,sections}:{eyebrow:string;title:string;description:string;sections:{title:string;body:string}[]}){return <Shell><section className="page-hero"><div className="container"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div></section><section className="content"><div className="container" style={{maxWidth:850}}>{sections.map((s,i)=><section key={s.title}><h2 style={{marginTop:i===0?0:35}}>{s.title}</h2><p>{s.body}</p></section>)}<div style={{marginTop:34}}><Link className="btn" href="/book">Book a ride</Link></div></div></section></Shell>}

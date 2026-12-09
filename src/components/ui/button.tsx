@@ -1,0 +1,6 @@
+import * as React from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { cn } from '@/lib/utils'
+const buttonVariants=cva('inline-flex items-center justify-center gap-2 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',{variants:{variant:{default:'rounded-lg bg-emerald-800 text-white hover:bg-emerald-900',secondary:'rounded-lg bg-emerald-50 text-emerald-900 hover:bg-emerald-100',outline:'rounded-lg border border-slate-200 bg-white hover:bg-slate-50',ghost:'rounded-lg hover:bg-slate-100',destructive:'admin-button-danger',admin:'admin-button-primary',driver:'driver-primary',driverSecondary:'driver-secondary'},size:{default:'h-10 px-4 text-sm',sm:'h-8 px-3 text-xs',lg:'h-12 px-5 text-sm',icon:'h-9 w-9'}},defaultVariants:{variant:'default',size:'default'}})
+export type ButtonProps=Omit<React.ButtonHTMLAttributes<HTMLButtonElement>,'size'>&VariantProps<typeof buttonVariants>
+export const Button=React.forwardRef<HTMLButtonElement,ButtonProps>(({className,variant,size,type='button',...props},ref)=><button ref={ref} type={type} className={cn(buttonVariants({variant,size}),className)} {...props}/>);Button.displayName='Button'
